@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toko Fashion Online</title>
+
+<style>
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  background: #0f0f0f;
+  color: white;
+}
+
+/* HEADER */
+header {
+  background: linear-gradient(90deg, #ff0000, #ff00cc, #00ffff, #00ff00);
+  background-size: 300%;
+  animation: gradientMove 5s infinite;
+  text-align: center;
+  padding: 30px;
+}
+
+@keyframes gradientMove {
+  0% {background-position: 0%;}
+  100% {background-position: 100%;}
+}
+
+/* NAV */
+nav {
+  background: #111;
+  text-align: center;
+  padding: 15px;
+}
+
+nav a {
+  color: #0ff;
+  margin: 15px;
+  text-decoration: none;
+}
+
+/* PRODUK GRID */
+.produk-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+/* CARD */
+.card {
+  background: #1a1a1a;
+  padding: 15px;
+  border-radius: 15px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+button {
+  background: linear-gradient(45deg, #ff00cc, #00ffff);
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* FORM */
+form {
+  background: #1a1a1a;
+  max-width: 400px;
+  margin: auto;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+}
+
+/* LIST */
+li {
+  background: #1a1a1a;
+  padding: 10px;
+  margin: 10px auto;
+  max-width: 400px;
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Toko Fashion Online</h1>
+</header>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#produk">Produk</a>
+  <a href="#form">Pembelian</a>
+</nav>
+
+<!-- PRODUK -->
+<section id="produk">
+<h2 style="text-align:center;">Produk Kami</h2>
+
+<div class="produk-container">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab">
+<h3>Baju Casual</h3>
+<p>Rp100.000</p>
+<button>Beli</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1551028719-00167b16eac5">
+<h3>Jaket Stylish</h3>
+<p>Rp200.000</p>
+<button>Beli</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1516826957135-700dedea698c">
+<h3>Outfit Keren</h3>
+<p>Rp150.000</p>
+<button>Beli</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c">
+<h3>Kaos Streetwear</h3>
+<p>Rp130.000</p>
+<button>Beli</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b">
+<h3>Hoodie Premium</h3>
+<p>Rp250.000</p>
+<button>Beli</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246">
+<h3>Celana Jeans</h3>
+<p>Rp180.000</p>
+<button>Beli</button>
+</div>
+
+<div class="card">
+<img src="kemeja.webp">
+<h3>Kemeja Formal</h3>
+<p>Rp175.000</p>
+<button>Beli</button>
+</div>
+
+<div class="card">
+<img src="topi.jpg">
+<h3>Topi Keren</h3>
+<p>Rp50.000.000</p>
+<button>Beli</button>
+</div>
+
+<div class="card">
+<img src="sepatu.jpg">
+<h3>Sepatu Sneakers</h3>
+<p>Rp250.000</p>
+<button>Beli</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3">
+<h3>Tas Fashion</h3>
+<p>Rp220.000</p>
+<button>Beli</button>
+</div>
+
+</div>
+</section>
+
+<!-- FORM -->
+<section id="form">
+<h2 style="text-align:center;">Form Pembelian</h2>
+
+<form id="formBeli">
+<input type="text" id="nama" placeholder="Nama">
+<input type="email" id="email" placeholder="Email">
+<input type="number" id="telp" placeholder="No HP">
+
+<select id="produkSelect">
+<option value="">Pilih Produk</option>
+<option>Baju Casual</option>
+<option>Jaket Stylish</option>
+</select>
+
+<button type="submit">Beli Sekarang</button>
+</form>
+</section>
+
+<!-- PRODUK DINAMIS -->
+<section>
+<h2 style="text-align:center;">Produk Dinamis</h2>
+
+<ul id="list"></ul>
+
+<input type="text" id="itemBaru" placeholder="Tambah Produk">
+<button onclick="tambahItem()">Tambah</button>
+</section>
+
+<script>
+document.getElementById("formBeli").addEventListener("submit", function(e){
+  e.preventDefault();
+  alert("Pembelian Berhasil!");
+});
+
+let data = ["Baju","Jaket","Celana"];
+
+function tampil(){
+  list.innerHTML="";
+  data.forEach((item,i)=>{
+    list.innerHTML += `<li>${item} <button onclick="hapus(${i})">Hapus</button></li>`;
+  });
+}
+
+function tambahItem(){
+  if(itemBaru.value!=""){
+    data.push(itemBaru.value);
+    itemBaru.value="";
+    tampil();
+  }
+}
+
+function hapus(i){
+  data.splice(i,1);
+  tampil();
+}
+
+tampil();
+</script>
+
+</body>
+</html>
